@@ -1,9 +1,8 @@
+# KTSR Header
 Based on [the document](http://wiki.xentax.com/index.php/Koei_Tecmo_Audio_SRSA_SRST)
 
-# KTSR Header
-
+## header chunk
 ```
-// header chunk
 4 bytes (char)   // chunk magic: "KTSR" (fixed)
 4 bytes (uint32) // chunk type: "0x02 0x94 0xDD 0xFC" (fixed)
 1 bytes (uint16) // version(?): "1" (have seen nothing else so far)
@@ -17,15 +16,15 @@ Based on [the document](http://wiki.xentax.com/index.php/Koei_Tecmo_Audio_SRSA_S
 ```
 
 
-// entries
-num_of_entries *
-{
-   4 bytes (uint32) - entry type   // "0x09 0xD4 0xF4 0x15" - config?
-                                   // "0x61 0x72 0xDB 0xA8" - padding
-                                   // "0xC9 0xC4 0x8E 0xC1" - unknown
-                                   // "0xA9 0xD2 0x3B 0xF1" - config?
-                                   // "0xC5 0xCC 0xCB 0x70" - sound data
-                                   // "0xBD 0x88 0x8C 0x36" - config?
-   4 bytes (uint32) - entry size
-   x bytes - entry data
-}
+## entries (per "source")
+```
+4 bytes (uint32)  // config(?): "0x09 0xD4 0xF4 0x15" (fixed) … ①
+4 bytes (uint32)  // total size of the entry including ①: "0x61 0x72 0xDB 0xA8"
+4 bytes (uint32)  // unknown: "0xC9 0xC4 0x8E 0xC1" (varies per entry)
+4 bytes (uint32)  // config(?): "0x20 0x00 0x00 0x00" (fixed?)
+4 bytes (uint32)  // size of sound data: "0xC5 0xCC 0xCB 0x70" … ②
+12 bytes (uint32) // nulls (fixed)
+4 bytes (uint32)  // media type: "KOVS"
+4 bytes (uint32)  // ② - 32 (0x20)
+… actual data 
+```
