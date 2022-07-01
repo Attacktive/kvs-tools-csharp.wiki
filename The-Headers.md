@@ -1,7 +1,7 @@
 # KTSR Header
 Based on [the document](http://wiki.xentax.com/index.php/Koei_Tecmo_Audio_SRSA_SRST)
 
-## Header Chunk
+## Header Chunk (64 bytes)
 ```
 4 bytes (char)   // chunk magic: "KTSR" (fixed)
 4 bytes (uint32) // chunk type: "0x02 0x94 0xDD 0xFC" (fixed)
@@ -15,7 +15,7 @@ Based on [the document](http://wiki.xentax.com/index.php/Koei_Tecmo_Audio_SRSA_S
 32 bytes         // nulls (fixed)
 ```
 
-## Entries (per "source")
+## Entries (per "source"; 36 byte header)
 ```
 4 bytes (uint32)  // config(?): "0x09 0xD4 0xF4 0x15" (fixed) … ①
 4 bytes (uint32)  // total size of the entry including ①: "0x61 0x72 0xDB 0xA8" … ②
@@ -50,15 +50,19 @@ MAIN KTSR HEADER
 
 KTSR INDIVIDUAL SOUND HEADERS
 STARTING AT `0x40` GOES EACH PIECE OF THE HEADER, VARIABLE SIZE THE CONTENTS OF THIS PART SEEM TO BE ALMOST EXACTLY THE SAME BETWEEN CONSOLES (EVEN WITH THE SAMPLE RATE VARIATIONS), SO THERE'S A CHANCE THERE'S NO NEED TO CHANGE THIS AREA.
-```
+
 FIRST SECTION
+```
 0x04 bytes: 0x368C88BD
 0x04 bytes: Entire header size (Usually 0xF0 or 0x1E0)
 (Ignore the rest of the piece)
+```
 CONTINUE WITH ONE PIECE OF HEADER PER FILE, THEN PROCEED TO ACTUAL SOUND FILES.
 
 SOUND FILE:
+
 FIRST SECTION
+```
 0x04 bytes: 0x70CBCCC5
 0x04 bytes: Entire sound file size
 0x04 bytes: Unknown variable data. Might be related with miliseconds/sound size content.
@@ -68,7 +72,9 @@ FIRST SECTION
 0x04 bytes: Position of the sound name (Variable)
 0xXX bytes: Sound name (ASCII)
 0x04 bytes: Pointer to the second section (ALWAYS ALIGNED TO 0x08 BYTES)
+```
 SECOND SECTION
+```
 0x04 bytes: Unknown variable data (0xF973F26F or 0x4EBDFD41)
 0x04 bytes: File size (Starting at the beginning of the block)
 0x04 bytes: Unknown variable data (0xD2DB2960 or 0x09F76FDC)
