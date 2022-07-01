@@ -15,7 +15,8 @@ Based on [the document](http://wiki.xentax.com/index.php/Koei_Tecmo_Audio_SRSA_S
 32 bytes         // nulls (fixed)
 ```
 
-## Entries (per "media"; 36 byte header)
+## Media
+### Header (32 bytes)
 ```
 4 bytes (uint32)  // config(?): "0x09 0xD4 0xF4 0x15" (fixed) … ①
 4 bytes (uint32)  // total size of the entry including ①: "0x61 0x72 0xDB 0xA8" … ②
@@ -23,9 +24,12 @@ Based on [the document](http://wiki.xentax.com/index.php/Koei_Tecmo_Audio_SRSA_S
 4 bytes (uint32)  // config(?): "0x20 0x00 0x00 0x00" (fixed?)
 4 bytes (uint32)  // size of sound data: "0xC5 0xCC 0xCB 0x70" … ③
 12 bytes (uint32) // nulls (fixed)
+```
+
+### Body (first 8 bytes)
+```
 4 bytes (uint32)  // media type: "KOVS"
 4 bytes (uint32)  // ③ - 32 (0x20)
-… actual data; it ends at ① + ②
 ```
 
 ***
